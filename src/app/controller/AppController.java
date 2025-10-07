@@ -4,13 +4,15 @@ import app.model.CalcCostBase;
 import app.model.CalcCostDelivery;
 import app.Constants;
 import app.entity.Product;
+import app.view.AppView;
 
 import java.util.Locale;
 
 public class AppController {
+    private final AppView view = new AppView();
 
     public void getCosts(){
-        String[] data = getData();
+        String[] data = view.getData();
         Product product = new Product(data[0],
                 Integer.parseInt(data[1]),
                 Double.parseDouble(data[2]));
@@ -31,15 +33,7 @@ public class AppController {
                 product, Constants.CURRENCY, deliveryCost, costDelivery.getDeliveryPrice()
         );
 
-        getOutput(baseOutput);
-        getOutput(deliveryOutput);
-    }
-
-    public String[] getData() {
-        return new String[] {"abc", "5", "2.5"};
-    }
-
-    public void getOutput(String output) {
-        System.out.println(output);
+        view.getOutput(baseOutput);
+        view.getOutput(deliveryOutput);
     }
 }
