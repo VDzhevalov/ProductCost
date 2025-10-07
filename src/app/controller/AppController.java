@@ -2,6 +2,7 @@ package app.controller;
 
 import app.entity.Product;
 import app.service.CalcCostService;
+import app.service.ProductService;
 import app.utils.Constants;
 import app.view.AppView;
 
@@ -9,12 +10,10 @@ import static app.utils.OutputFormatter.formatOutput;
 
 public class AppController {
     private final AppView view = new AppView();
+    private final ProductService  productService = new ProductService();
 
     public void getCosts() {
-        String[] data = view.getData();
-        Product product = new Product(data[0],
-                Integer.parseInt(data[1]),
-                Double.parseDouble(data[2]));
+        Product product = productService.getProduct(view.getData());
 
         CalcCostService calcCostService = new CalcCostService(product);
         double baseCost = calcCostService.getBaseCost();
