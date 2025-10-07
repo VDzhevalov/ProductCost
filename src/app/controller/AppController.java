@@ -1,7 +1,7 @@
 package app.controller;
 
-import app.CalcCostBase;
-import app.CalcCostDelivery;
+import app.model.CalcCostBase;
+import app.model.CalcCostDelivery;
 import app.Constants;
 import app.entity.Product;
 
