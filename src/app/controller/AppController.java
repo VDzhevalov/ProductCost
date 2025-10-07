@@ -2,6 +2,7 @@ package app.controller;
 
 import app.model.CalcCostBase;
 import app.model.CalcCostDelivery;
+import app.service.CalcCostService;
 import app.utils.Constants;
 import app.entity.Product;
 import app.view.AppView;
@@ -17,13 +18,12 @@ public class AppController {
                 Integer.parseInt(data[1]),
                 Double.parseDouble(data[2]));
 
-        CalcCostBase costBase = new CalcCostBase();
-        double baseCost = costBase.calcCost(product);
-        CalcCostDelivery costDelivery = new CalcCostDelivery();
-        double deliveryCost = costDelivery.calcCost(product);
+        CalcCostService calcCostService = new CalcCostService(product);
+        double baseCost = calcCostService.getBaseCost();
+        double deliveryCost = calcCostService.getCostDelivery();
 
         String baseOutput = formatOutput(product, Constants.CURRENCY, baseCost);
-        String deliveryOutput = formatOutput(product, Constants.CURRENCY, deliveryCost, costDelivery.getDeliveryPrice());
+        String deliveryOutput = formatOutput(product, Constants.CURRENCY, deliveryCost, calcCostService.getCalcCostDelivery().getDeliveryPrice());
 
         view.getOutput(baseOutput);
         view.getOutput(deliveryOutput);
