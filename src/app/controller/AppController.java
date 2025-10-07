@@ -3,7 +3,7 @@ package app.controller;
 import app.CalcCostBase;
 import app.CalcCostDelivery;
 import app.Constants;
-import app.Product;
+import app.entity.Product;
 
 import java.util.Locale;
 

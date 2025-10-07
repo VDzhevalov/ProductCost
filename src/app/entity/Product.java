@@ -1,4 +1,6 @@
-package app;
+package app.entity;
+
+import app.Constants;
 
 public class Product {
 

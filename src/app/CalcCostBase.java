@@ -1,4 +1,7 @@
 package app;
+
+import app.entity.Product;
+
 /**
  * Клас базового розрахунку вартості товару
  *
