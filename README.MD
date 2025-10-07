@@ -7,9 +7,10 @@
 
 ### Формат виведення:
 ```
-Product: abc, quota is 5 pcs., price is EUR 2.5.
-Cost is EUR 12.5.
-Product: abc, quota is 5 pcs., price is EUR 2.5.
-Cost is EUR 19.5.
+Product: abc, quota is 5 pcs., price is EUR 2.5. 
+Cost is EUR 12.5
+Product: abc, quota is 5 pcs., price is EUR 2.5. 
+Cost is EUR 19.5 
+Delivery price is 7.0
 
 ```
