@@ -2,7 +2,7 @@ package app.controller;
 
 import app.model.CalcCostBase;
 import app.model.CalcCostDelivery;
-import app.Constants;
+import app.utils.Constants;
 import app.entity.Product;
 import app.view.AppView;
 
