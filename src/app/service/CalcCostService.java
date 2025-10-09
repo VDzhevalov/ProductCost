@@ -33,4 +33,8 @@ public class CalcCostService {
     public CalcCostDelivery getCalcCostDelivery() {
         return CALC_COST_DELIVERY;
     }
+
+    public Product getProduct() {
+        return product;
+    }
 }
