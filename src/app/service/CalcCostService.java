@@ -6,14 +6,12 @@ import app.model.CalcCostBase;
 import app.model.CalcCostDelivery;
 
 public class CalcCostService {
-    private final CalcCostBase CALC_COST_BASE;
-    private final CalcCostDelivery CALC_COST_DELIVERY;
-    private final Product PRODUCT;
+    private static final CalcCostBase CALC_COST_BASE = new CalcCostBase();
+    private static final CalcCostDelivery CALC_COST_DELIVERY = new CalcCostDelivery();
+    private Product product;
 
     public CalcCostService(Product product) {
-        CALC_COST_BASE = new CalcCostBase();
-        CALC_COST_DELIVERY = new CalcCostDelivery();
-        PRODUCT = product;
+        this.product = product;
     }
 
     public double getBaseCost() {
@@ -25,7 +23,7 @@ public class CalcCostService {
     }
 
     private double getCost(CalcCost calcCost) {
-        return calcCost.calcCost(PRODUCT);
+        return calcCost.calcCost(product);
     }
 
     public CalcCostBase getCalcCostBase() {
